@@ -191,7 +191,7 @@
   .lineup-head p{ color:var(--muted); max-width:32ch; font-size:15px; line-height:1.6; }
 
   .menu-grid{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+    display:grid; grid-template-columns:repeat(2,1fr); gap:28px;
   }
   @media (max-width:900px){ .menu-grid{ grid-template-columns:1fr; } }
 
@@ -246,6 +246,27 @@
     font-size:18px; transition:background .2s ease;
   }
   .menu-card:hover .menu-card-add{ background:var(--ember); }
+
+  /* foto reale (JPG) në kartat e menusë */
+  .menu-card-photo.real{ padding:0; min-height:0; height:320px; background:#F1ECE2; }
+  .menu-card-photo.real::before{ display:none; }
+  .menu-card-photo.real img{
+    width:100%; max-width:none; height:100%;
+    object-fit:cover; filter:none;
+  }
+  .menu-card-photo.real .menu-card-num{
+    background:var(--paper); padding:4px 10px; border-radius:999px;
+  }
+  .menu-card-tag{
+    font-size:12px; font-weight:700; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--ember);
+  }
+  .delivery-badges{ display:flex; flex-wrap:wrap; gap:8px; }
+  .delivery-badges span{
+    border:1.5px solid var(--ink); border-radius:999px;
+    padding:6px 14px; font-size:12px; font-weight:700;
+    letter-spacing:0.06em; text-transform:uppercase;
+  }
 
   .cta{ text-align:center; padding:130px 6vw 100px; position:relative; }
   .cta h2{ font-size:clamp(38px,7vw,96px); margin-bottom:30px; }
@@ -340,52 +361,70 @@
 
 <section class="lineup" id="menu">
   <div class="lineup-head">
-    <h2>Lineup-i.</h2>
-    <p>Burgerat që kanë bërë emrin e Fast Food Shkreli në Shkodër.</p>
+    <h2>Menuja.</h2>
+    <p>Gjithçka që bëjmë çdo ditë në Sheshin 2 Prilli, e përgatitur në çast.</p>
   </div>
   <div class="menu-grid">
 
     <div class="menu-card">
-      <div class="menu-card-photo">
+      <div class="menu-card-photo real">
         <span class="menu-card-num">01</span>
-        <img src="./burger2.png" alt="Shkreli Special">
+        <img src="./krepe.jpg" alt="Krepë me banane dhe luleshtrydhe">
       </div>
       <div class="menu-card-body">
-        <h3>Shkreli Special</h3>
-        <p>Patty i pjekur në zjarr, bacon i kripur, djathë i shkrirë dhe salcë shtëpie.</p>
+        <h3>Krepë me banane &amp; luleshtrydhe</h3>
+        <p>Krepë e nxehtë e mbështjellë, me banane të freskët, luleshtrydhe dhe çokollatë të shkrirë sipër. E ëmbla perfekte pas çdo vakti.</p>
         <div class="menu-card-foot">
-          <span class="price">450 L</span>
+          <span class="menu-card-tag">Ëmbëlsirë</span>
           <span class="menu-card-add">+</span>
         </div>
       </div>
     </div>
 
     <div class="menu-card">
-      <div class="menu-card-photo">
+      <div class="menu-card-photo real">
         <span class="menu-card-num">02</span>
-        <img src="./burger5.png" alt="Klasiku">
+        <img src="./sufllaqe-e-hapur.jpg" alt="Sufllaqe e hapur">
       </div>
       <div class="menu-card-body">
-        <h3>Klasiku</h3>
-        <p>Patty i freskët, djathë chedder, arugula dhe qepë e karamelizuar.</p>
+        <h3>Sufllaqe e hapur</h3>
+        <p>Mish i pjekur i servirur në pjatë mbi petë, me sallatë lakre të kuqe, karrota, turshi dhe salcë ketchup anash.</p>
         <div class="menu-card-foot">
-          <span class="price">350 L</span>
+          <span class="menu-card-tag">Në pjatë</span>
           <span class="menu-card-add">+</span>
         </div>
       </div>
     </div>
 
     <div class="menu-card">
-      <div class="menu-card-photo">
+      <div class="menu-card-photo real">
         <span class="menu-card-num">03</span>
-        <img src="./burger4.png" alt="Piknik i Shkreli">
+        <img src="./sufllaqe-e-mbyllur.jpg" alt="Sufllaqe e mbyllur">
       </div>
       <div class="menu-card-body">
-        <h3>Piknik i Shkreli</h3>
-        <p>Burger, patate të skuqura shtëpie dhe pije — kombo për ata që duan gjithçka.</p>
+        <h3>Sufllaqe e mbyllur</h3>
+        <p>E mbështjellë në petë dhe e mbushur me mish, patate të skuqura, sallatë të freskët dhe salcat tona. Për ta ngrënë në çast.</p>
         <div class="menu-card-foot">
-          <span class="price">550 L</span>
+          <span class="menu-card-tag">Për të marrë me vete</span>
           <span class="menu-card-add">+</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-card-photo real">
+        <span class="menu-card-num">04</span>
+        <img src="./dergesa.jpg" alt="Porosi të paketuara për dërgesë">
+      </div>
+      <div class="menu-card-body">
+        <h3>Porosi të paketuara</h3>
+        <p>Porositë i paketojmë me kujdes që të të arrijnë të nxehta. Bëjmë dërgesa me Wolt, Delivo dhe NjiKlik.</p>
+        <div class="menu-card-foot">
+          <div class="delivery-badges">
+            <span>Wolt</span>
+            <span>Delivo</span>
+            <span>NjiKlik</span>
+          </div>
         </div>
       </div>
     </div>
@@ -494,4 +533,4 @@
 </script>
 
 </body>
-        </html>
+</html>
