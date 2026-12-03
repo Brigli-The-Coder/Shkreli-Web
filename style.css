@@ -303,6 +303,41 @@
   }
   @keyframes call-pulse{ 0%{ transform:scale(1); opacity:0.5; } 100%{ transform:scale(1.7); opacity:0; } }
 
+  /* ---------- KARTA "SHIKO MENUNË E PLOTË" (FULL WIDTH) ---------- */
+  .menu-card-full{
+    grid-column:1 / -1;
+    background:var(--ink);
+    position:relative;
+  }
+  .menu-card-full::before{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse at 100% 50%, rgba(228,87,46,0.35), transparent 55%),
+      radial-gradient(ellipse at 0% 100%, rgba(242,169,59,0.14), transparent 50%);
+    transition:opacity .3s ease;
+  }
+  .menu-card-full a{
+    position:relative; z-index:1;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    padding:38px clamp(24px, 4vw, 56px);
+    color:var(--paper);
+  }
+  .menu-card-full .full-text{
+    font-family:'Anton', sans-serif; text-transform:uppercase;
+    font-size:clamp(24px, 3.6vw, 46px); line-height:1; letter-spacing:0.02em;
+  }
+  .menu-card-full .full-arrow{
+    flex:none;
+    width:clamp(48px, 5vw, 64px); height:clamp(48px, 5vw, 64px);
+    border-radius:999px;
+    background:var(--ember); color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-size:clamp(22px, 2.4vw, 30px);
+    box-shadow:0 12px 26px rgba(228,87,46,0.4);
+    transition:transform .3s ease, background .2s ease;
+  }
+  .menu-card-full:hover .full-arrow{ transform:translateX(8px); background:var(--flame); color:var(--ink); }
+
   @media (prefers-reduced-motion: reduce){
     .marquee-track{ animation:none; }
     .scroll-hint .line{ animation:none; }
